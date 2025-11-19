@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="D2BDEB8A-5DBE-4F6E-9E57-098ABE70E6F5"
+           Name="LS-Windows"
+           Language="1033"
+           Version="1.0.0.0"
+           Manufacturer="Sabari Karthik S"
+           UpgradeCode="12345678-abcd-1234-abcd-1234567890ab">
+
+    <Package InstallerVersion="500"
+             Compressed="yes"
+             InstallScope="perMachine" />
+
+    <MediaTemplate EmbedCab="yes" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramFilesFolder">
+        <Directory Id="INSTALLFOLDER" Name="LS-Windows">
+
+          <Component Id="LSExecutable" Guid="53EBA2D3-BF12-4A92-9A63-2F949D572418">
+            <File Id="LSFile" Source="ls.bat" KeyPath="yes"/>
+          </Component>
+
+          <Component Id="PathEnvironment" Guid="E80F31A4-357B-4D19-8B61-3D52B4AB3617">
+
+            <RegistryKey Root="HKLM" Key="Software\LS-Windows">
+                <RegistryValue Name="Installed" Value="1" Type="integer" KeyPath="yes"/>
+            </RegistryKey>
+
+            <Environment Id="AddToPath"
+                         Name="PATH"
+                         Value="[INSTALLFOLDER]"
+                         Permanent="no"
+                         Part="last"
+                         System="yes"
+                         Action="set" />
+          </Component>
+
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Feature Id="MainFeature" Level="1">
+      <ComponentRef Id="LSExecutable" />
+      <ComponentRef Id="PathEnvironment" />
+    </Feature>
+
+  </Product>
+</Wix>
