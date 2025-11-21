@@ -1,179 +1,136 @@
 
-# Windows Directory Listing Script
+# **LS-Windows — Windows Directory Listing Script**
 
-  
+A Windows batch script that mimics a simplified version of the Linux `ls -lh` command.  
+It lists files and folders with aligned columns, human-readable sizes, and optional directory input.
 
-This is a Windows batch script that mimics a simplified version of the Linux `ls -lh` command. It lists files and directories in a specified folder (or the current folder by default), showing their type, size, and name in aligned columns.
+----------
 
-  
+## ⭐ Features
 
----
+-   Identifies **directories** as `<DIR>` and files as `FILE`
+    
+-   Displays **human-readable sizes**:
+    
+    -   Bytes (`B`) for < 1 KB
+        
+    -   Kilobytes (`K`) for < 1 MB
+        
+    -   Megabytes (`M`) for ≥ 1 MB
+        
+-   Clean, aligned column formatting
+    
+-   Works with:
+    
+    -   No arguments → current directory
+        
+    -   One argument → specific directory path
+        
+-   Lightweight — pure Windows batch file
+    
+-   Can be added to **PATH** for global use
+    
 
-  
+----------
 
-## Features
+## 📁 Files Included
 
-  
+-   **`ls.bat`** – The main script that performs directory listing
+    
+-   **`LS-Windows.msi`** – Windows installer that places the script under Program Files and adds it to PATH
+    
+    -   **Download latest release MSI:**  
+        👉 [https://github.com/SabariKarthik-04/LS-Windows/releases/download/V1.0/LS-Windows.msi](https://github.com/SabariKarthik-04/LS-Windows/releases/download/V1.0/LS-Windows.msi)
+        
 
-- Lists **directories** with `<DIR>` and files with `FILE`.
+----------
 
-- Shows **human-readable sizes**:
+## 🖥 Requirements
 
-- Bytes (`B`) for files < 1 KB
+-   Windows 10 or later
+    
+-   No external tools — only built-in `cmd` and batch features
+    
 
-- Kilobytes (`K`) for files < 1 MB
+----------
 
-- Megabytes (`M`) for larger files
+## 🚀 Usage
 
-- Columns are aligned for easy reading
+### **Basic**
 
-- Optionally specify a directory as an argument; defaults to the current directory.
+`ls.bat` 
 
-- Can be added to PATH for global usage.
+Lists files in the **current directory**.
 
-  
+### **Specific Directory**
 
----
+`ls.bat "C:\Path\To\Folder"` 
 
-  
-
-## Files
-
-  
-
--  `ls.bat` — the main batch script.
-
-  
-
----
-
-  
-
-## Requirements
-
-  
-
-- Windows OS (tested on Windows 10+)
-
-- No additional tools required.
-
-  
-
----
-
-  
-
-## Usage
-
-  
-
-1.  **Copy the script** to a folder of your choice.
-
-  
-
-2.  **Open Command Prompt** in that folder (or anywhere).
-
-  
-
-3.  **Run the script**:
-
-  
+### **Example Output**
 
 ```cmd
-ls.bat
-```
-
-This will list files in the current directory.
-
-List a specific directory by passing it as an argument:
-```cmd
-ls.bat "C:\Path\To\Directory"
-```
-**Example Output**
-```
 Listing files in: C:\Ls\Scripts
 
 Type       Size       Name
 ----------------------------
 FILE       1.8KB      ls.bat
-FILE       2.3KB      README.md
-<DIR>      -          sample
+FILE       2.3KB      README.md <DIR>    
+
 ```
 
-Files show their size in B, KB, or MB.
 
-  
+## 🌍 Add to PATH (Global Use)
 
-## Adding to PATH for Global Usage
+1.  Move `ls.bat` to a permanent location (example: `C:\Scripts`)
+    
+2.  Open:  
+    **Control Panel → System → Advanced system settings → Environment Variables**
+    
+3.  Edit **Path** → Add:
+    
+    `C:\Scripts` 
+    
+4.  Restart Command Prompt.
+    
 
-  
+Now you can run:
 
-To make ls.bat usable from any folder in Command Prompt:
+`ls
+ls "D:\Projects"` 
 
-  
+----------
 
-Move ls.bat to a permanent folder, e.g., C:\Scripts.
+## 📝 Notes
 
-  
+-   Uses batch math to format file sizes
+    
+-   Shows 1 decimal place for KB and MB
+    
+-   Fixed column layout for readability
+    
+-   Pure batch — does not require Git Bash or PowerShell
+    
 
-Add the folder to your system PATH:
+----------
 
-  
+## 📦 Installer
 
-Press Win + R, type sysdm.cpl, and hit Enter.
+To simplify installation, use the MSI installer built with WiX:
 
-  
+👉 **Download MSI:**  
+[https://github.com/SabariKarthik-04/LS-Windows/releases/download/V1.0/LS-Windows.msi](https://github.com/SabariKarthik-04/LS-Windows/releases/download/V1.0/LS-Windows.msi)
 
-Go to the Advanced tab → Environment Variables.
+This installer:
 
-  
+-   Places `ls.bat` under `Program Files\LS-Windows`
+    
+-   Adds it to the system PATH
+    
+-   Creates a clean uninstall entry
+    
 
-Under System variables, find Path and click Edit.
+----------
 
-  
+## 📜 License
 
-Click New and add the folder path (e.g., C:\Scripts).
-
-  
-
-Click OK to save changes.
-
-  
-
-Restart Command Prompt to apply the changes.
-
-  
-
-Now you can run the script from any folder:
-
-  ```cmd
-ls.bat
-ls.bat "D:\Projects"
-```
-  
-
-## Notes
-
-  
-
-The script uses batch integer math to calculate sizes and shows 1 decimal place for KB and MB.
-
-  
-
-Column widths are fixed to keep output aligned.
-
-  
-
-This is purely a Windows batch solution; it does not require Git Bash or Linux tools.
-
-  
-
-
-
-## License
-
-
-
-  
-
-You can use and modify this script freely for personal or professional purposes.
+You may use, modify, and distribute this script for personal or professional use.
